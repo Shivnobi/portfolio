@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivansh Satpute | Data Engineer</title>
+<meta name="description" content="Shivansh Satpute, Data Engineer at Tredence working on Google Cloud. BigQuery, Dataform, Airflow, PySpark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=VT323&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0a08; --bg2:#15120e; --ink:#f3e6c8; --muted:#a8987a; --line:#3a3226;
+    --card:#17130f; --amber:#ffb000; --orange:#ff6b2c; --pink:#ff3d7f; --violet:#9b5de5; --cyan:#4cc9f0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:16px/1.65 "Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;position:relative}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+  ::selection{background:var(--pink);color:var(--bg)}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(11,10,8,.92);backdrop-filter:blur(6px);border-bottom:2px solid var(--amber)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+  nav .logo{font:22px VT323,monospace;text-decoration:none;color:var(--amber);letter-spacing:.04em}
+  nav .logo span{color:var(--pink)}
+  nav ul{display:flex;gap:26px;list-style:none}
+  nav ul a{text-decoration:none;font:21px VT323,monospace;color:var(--muted);text-transform:uppercase}
+  nav ul a:hover{color:var(--amber)}
+  nav ul a:hover::before{content:"> "}
+
+  header{padding:96px 0 0;position:relative}
+  .tag{display:inline-flex;align-items:center;gap:10px;font:21px VT323,monospace;color:var(--bg);background:var(--amber);padding:2px 12px}
+  .tag i{width:8px;height:8px;background:var(--bg);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  h1{font-family:Bungee,sans-serif;font-weight:400;font-size:clamp(40px,7vw,78px);line-height:1.05;margin:26px 0 22px;color:var(--ink);
+    text-shadow:4px 4px 0 var(--orange),8px 8px 0 var(--pink)}
+  h1 em{font-style:normal;color:var(--amber)}
+  h1 em::after{content:"_";color:var(--amber);animation:blink 1s steps(1) infinite;text-shadow:none}
+  .lede{font-size:19px;max-width:620px;color:var(--muted)}
+  .lede b{color:var(--amber);font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{display:inline-block;padding:10px 20px;font:22px VT323,monospace;text-transform:uppercase;text-decoration:none;color:var(--ink);border:2px solid var(--ink);background:var(--bg);box-shadow:4px 4px 0 var(--ink);transition:.1s}
+  .btn.primary{background:var(--amber);color:var(--bg);border-color:var(--amber);box-shadow:4px 4px 0 var(--orange)}
+  .btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 currentColor}
+  .btn.primary:hover{box-shadow:2px 2px 0 var(--orange)}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border:2px solid var(--ink);background:var(--card)}
+  .stat{padding:22px 24px;border-right:2px solid var(--ink)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font:400 34px/1.1 Bungee,sans-serif}
+  .stat:nth-child(1) b{color:var(--amber)}
+  .stat:nth-child(2) b{color:var(--orange)}
+  .stat:nth-child(3) b{color:var(--pink)}
+  .stat:nth-child(4) b{color:var(--cyan)}
+  .stat span{font:19px VT323,monospace;color:var(--muted);text-transform:uppercase}
+
+  /* sunset stripes under the hero */
+  header::after{content:"";display:block;height:44px;margin-top:72px;
+    background:linear-gradient(to bottom,
+      var(--amber) 0 14%,transparent 14% 22%,
+      var(--orange) 22% 38%,transparent 38% 46%,
+      var(--pink) 46% 64%,transparent 64% 72%,
+      var(--violet) 72% 92%,transparent 92%)}
+
+  section{padding:88px 0;border-bottom:2px dashed var(--line)}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:40px}
+  .sec-head .n{font:24px VT323,monospace;color:var(--pink)}
+  .sec-head .n::before{content:"["}
+  .sec-head .n::after{content:"]"}
+  h2{font:400 36px Bungee,sans-serif;color:var(--amber);text-shadow:3px 3px 0 var(--orange)}
+
+  .job{display:grid;grid-template-columns:220px 1fr;gap:32px}
+  .job .meta{font:20px VT323,monospace;color:var(--muted)}
+  .job .meta strong{display:block;font:400 22px Bungee,sans-serif;color:var(--orange)}
+  .job h3{font-size:20px;font-weight:600;margin-bottom:14px}
+  ul.points{list-style:none}
+  ul.points li{position:relative;padding-left:24px;margin-bottom:12px}
+  ul.points li::before{content:"▶";position:absolute;left:0;top:1px;font-size:12px;color:var(--pink)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .chip{font:19px VT323,monospace;padding:1px 10px;border:1px solid var(--muted);color:var(--ink);background:var(--bg2)}
+
+  .flow{display:flex;align-items:center;gap:10px;margin-top:28px;flex-wrap:wrap;font:20px VT323,monospace;color:var(--muted)}
+  .flow span{padding:4px 12px;border:1px dashed var(--muted)}
+  .flow span.on{border:2px solid var(--amber);color:var(--bg);background:var(--amber)}
+
+  .projects{display:grid;gap:28px}
+  .proj{background:var(--card);border:2px solid var(--ink);padding:32px;box-shadow:8px 8px 0 var(--orange);transition:.15s}
+  .proj:nth-child(2){box-shadow:8px 8px 0 var(--pink)}
+  .proj:nth-child(3){box-shadow:8px 8px 0 var(--violet)}
+  .proj:hover{transform:translate(-2px,-2px)}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:6px}
+  .proj h3{font:400 24px Bungee,sans-serif;color:var(--ink)}
+  .proj .sub{font:20px VT323,monospace;color:var(--muted);margin-bottom:18px;text-transform:uppercase}
+  .proj .link{font:21px VT323,monospace;color:var(--cyan);text-decoration:none;white-space:nowrap}
+  .proj .link:hover{color:var(--bg);background:var(--cyan)}
+  .metric-row{display:flex;gap:28px;flex-wrap:wrap;margin:4px 0 20px;padding:16px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+  .metric-row div b{display:block;font:400 24px Bungee,sans-serif;color:var(--amber)}
+  .metric-row div span{font:18px VT323,monospace;color:var(--muted);text-transform:uppercase}
+
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .skill-box{border:2px solid var(--line);padding:24px;background:var(--card)}
+  .skill-box h4{font:22px VT323,monospace;margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+  .skill-box:nth-child(1) h4{color:var(--amber)}
+  .skill-box:nth-child(2) h4{color:var(--orange)}
+  .skill-box:nth-child(3) h4{color:var(--pink)}
+  .skill-box:nth-child(4) h4{color:var(--cyan)}
+
+  .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .cert{border:2px solid var(--line);border-top:6px solid var(--amber);background:var(--card);padding:24px}
+  .cert:nth-child(2){border-top-color:var(--pink)}
+  .cert:nth-child(3){border-top-color:var(--violet)}
+  .cert h4{font-size:16px;font-weight:600;margin-bottom:8px;line-height:1.35}
+  .cert p{font-size:14px;color:var(--muted)}
+  .cert a{font:20px VT323,monospace;color:var(--cyan);display:inline-block;margin-top:12px}
+  .extra{margin-top:36px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .extra div{padding:20px 0;border-top:1px dashed var(--line)}
+  .extra strong{display:block;margin-bottom:4px;color:var(--orange)}
+  .extra p{font-size:14.5px;color:var(--muted)}
+
+  .edu{display:grid;gap:0}
+  .edu-row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:22px 0;border-top:1px dashed var(--line)}
+  .edu-row:last-child{border-bottom:1px dashed var(--line)}
+  .edu-row strong{font-size:18px}
+  .edu-row p{color:var(--muted);font-size:14.5px}
+  .edu-row .yr{font:21px VT323,monospace;color:var(--amber);text-align:right}
+
+  #contact{border-bottom:0;text-align:center;padding:110px 0}
+  #contact h2{font-size:clamp(36px,5vw,56px);margin-bottom:16px;color:var(--pink);text-shadow:4px 4px 0 var(--violet)}
+  #contact p{color:var(--muted);max-width:480px;margin:0 auto 32px}
+  .contact-links{display:flex;justify-content:center;flex-wrap:wrap;gap:14px}
+  footer{padding:24px 0;font:20px VT323,monospace;color:var(--bg);background:var(--amber);text-align:center}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s steps(5),transform .5s steps(5)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media (max-width:760px){
+    nav ul{display:none}
+    header{padding:64px 0 0}
+    h1{text-shadow:3px 3px 0 var(--orange),6px 6px 0 var(--pink)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat{padding:18px}
+    .stat b{font-size:24px}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(-n+2){border-bottom:2px solid var(--ink)}
+    .job,.skills,.certs,.extra{grid-template-columns:1fr}
+    .job{gap:12px}
+    .proj{padding:22px;box-shadow:5px 5px 0 var(--orange)}
+    .proj-top{flex-direction:column;gap:4px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">shivansh<span>.</span>satpute</a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certs">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <span class="tag"><i></i>Data Engineer @ Tredence</span>
+    <h1>I move data so it<br>arrives <em>correct</em>.</h1>
+    <p class="lede">I'm Shivansh, a data engineer on Google Cloud. Right now I'm moving a retail client's Talend jobs over to <b>BigQuery, Dataform and Airflow</b>. Before that I studied electrical engineering at NIT Raipur, and I still like building things where you can check the numbers.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn" href="mailto:shvnshsatpute@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/Shivnobi" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="/Shivansh_Satpute_Resume.pdf" download>Download resume</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>25+</b><span>Talend jobs moved to Dataform</span></div>
+      <div class="stat"><b>~5x</b><span>faster job runtimes</span></div>
+      <div class="stat"><b>0.95</b><span>ROC AUC on fraud model</span></div>
+      <div class="stat"><b>PDE</b><span>Google Cloud certified</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="n">01</span><h2>Work</h2></div>
+    <div class="job reveal">
+      <div class="meta">
+        <strong><a href="https://www.tredence.com" target="_blank" rel="noopener" style="text-decoration:none">Tredence</a></strong>
+        July 2026 to now
+      </div>
+      <div>
+        <h3>Data Engineer</h3>
+        <ul class="points">
+          <li>Moving a 1,200-job Talend and Snowflake retail data platform to GCP. So far I've converted 25+ jobs to Dataform and built 10 Airflow (Cloud Composer) DAGs to run them, on tables of 2 to 20 GB each.</li>
+          <li>Reworked transformation logic in BigQuery and brought job runtimes down from 15 to 20 minutes to under 3, roughly 5x faster.</li>
+          <li>Found data problems the old jobs were hiding. Talend was quietly picking one of several duplicate dimension records, and a finance reconciliation feed had conflicting values. I added guards so those jobs now fail loudly instead.</li>
+          <li>Checked every job against Snowflake before go-live using row-level hash reconciliation, multi-day replays and a 13-case test suite, with Dataform assertions and audit logging on top.</li>
+        </ul>
+        <div class="flow">
+          <span>Talend</span>→<span class="on">Dataform</span>→<span class="on">BigQuery</span>→<span>hash check vs Snowflake</span>→<span class="on">Airflow</span>
+        </div>
+        <div class="chips">
+          <span class="chip">BigQuery</span><span class="chip">Dataform</span><span class="chip">Cloud Composer</span><span class="chip">Snowflake</span><span class="chip">Talend</span><span class="chip">SQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="n">02</span><h2>Projects</h2></div>
+    <div class="projects">
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <h3>Healthcare Provider Fraud &amp; Claims Analytics</h3>
+          <a class="link" href="https://www.canva.com/design/DAHdLBVQlsk/_sakivjd6QPXchWl3XhlTQ/view" target="_blank" rel="noopener">View deck ↗</a>
+        </div>
+        <p class="sub">Capstone on Google Cloud · 2026</p>
+        <div class="metric-row">
+          <div><b>558K</b><span>Medicare claims</span></div>
+          <div><b>0.95</b><span>ROC AUC</span></div>
+          <div><b>75%</b><span>flagged providers caught</span></div>
+          <div><b>6x</b><span>more precise than random review</span></div>
+        </div>
+        <ul class="points">
+          <li>Medallion pipeline (Bronze, Silver, Gold) on BigQuery and Dataform covering 558K claims, 138.6K beneficiaries and 5,410 providers. Tables are partitioned and clustered, with referential-integrity assertions.</li>
+          <li>Trained logistic regression, boosted trees and random forest in BigQuery ML on 13 provider billing features. Random forest came out on top.</li>
+          <li>Patient PII is masked with policy tags and row-level security. Results go into a Looker Studio dashboard on claim cost and provider risk.</li>
+        </ul>
+        <div class="chips">
+          <span class="chip">BigQuery</span><span class="chip">Dataform</span><span class="chip">BigQuery ML</span><span class="chip">Knowledge Catalog</span><span class="chip">Cloud Storage</span><span class="chip">Looker Studio</span>
+        </div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <h3>AI-Driven Buck Converter Design</h3>
+          <a class="link" href="https://github.com/Shivnobi/buck-design" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+        <p class="sub">Power electronics + machine learning · 2025</p>
+        <div class="metric-row">
+          <div><b>8,000+</b><span>design combinations swept</span></div>
+          <div><b>94.3%</b><span>efficiency in early tests</span></div>
+          <div><b>48V → 12V</b><span>automotive converter</span></div>
+        </div>
+        <ul class="points">
+          <li>Automated a MATLAB/Simulink parameter sweep that produced a dataset with efficiencies from 70% to 94%.</li>
+          <li>A neural network predicts converter performance, and a genetic algorithm searches for the most efficient design that fits a 7 cm LC filter volume and stays under 1% ripple.</li>
+        </ul>
+        <div class="chips"><span class="chip">MATLAB</span><span class="chip">Simulink</span><span class="chip">Deep Learning Toolbox</span><span class="chip">Optimization Toolbox</span><span class="chip">Python</span></div>
+      </article>
+
+      <article class="proj reveal">
+        <div class="proj-top">
+          <h3>1eve</h3>
+          <a class="link" href="https://1eve-earlyaccess.vercel.app/" target="_blank" rel="noopener">Early access site ↗</a>
+        </div>
+        <p class="sub">AI workspace for event planners · 2026</p>
+        <ul class="points">
+          <li>Designed a workspace where six agents (planner, vendor, budget, communication, execution, risk) run a 10-stage workflow. The goal is to get planners off WhatsApp groups and spreadsheets.</li>
+          <li>Talked to 6 event planners to check the problem was real. Cold outreach got 10+ vendors interested, and the early-access site is live.</li>
+        </ul>
+        <div class="chips"><span class="chip">Vercel</span><span class="chip">Supabase</span><span class="chip">AI agents</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="n">03</span><h2>Skills</h2></div>
+    <div class="skills">
+      <div class="skill-box reveal">
+        <h4>Languages</h4>
+        <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">PySpark</span><span class="chip">MATLAB</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h4>Cloud &amp; data engineering</h4>
+        <div class="chips"><span class="chip">BigQuery</span><span class="chip">Dataform</span><span class="chip">Cloud Storage</span><span class="chip">Dataplex</span><span class="chip">Airflow / Composer</span><span class="chip">Snowflake</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h4>Analytics &amp; BI</h4>
+        <div class="chips"><span class="chip">BigQuery ML</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Looker Studio</span><span class="chip">Tableau</span><span class="chip">Excel</span><span class="chip">Matplotlib</span><span class="chip">Seaborn</span></div>
+      </div>
+      <div class="skill-box reveal">
+        <h4>What I do day to day</h4>
+        <div class="chips"><span class="chip">ETL / ELT pipelines</span><span class="chip">Data modeling</span><span class="chip">Data quality &amp; governance</span><span class="chip">Predictive analytics</span><span class="chip">BI reporting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certs">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="n">04</span><h2>Certifications</h2></div>
+    <div class="certs">
+      <div class="cert reveal">
+        <h4>Google Cloud Professional Data Engineer</h4>
+        <p>Building and running data systems on Google Cloud.</p>
+        <a href="https://www.credly.com/earner/earned/badge/974c5864-d9b9-4d5e-8d5a-4e2989375f4d" target="_blank" rel="noopener">Verify on Credly ↗</a>
+      </div>
+      <div class="cert reveal">
+        <h4>Partner Specialist: Gemini Enterprise Agent Development</h4>
+        <p>Custom AI agents, API integration, prompt tuning, model evaluation and agent governance.</p>
+        <a href="https://www.credly.com/earner/earned/badge/58ec94c5-5ffd-4edb-a819-db49d5fb2d6f" target="_blank" rel="noopener">Verify on Credly ↗</a>
+      </div>
+      <div class="cert reveal">
+        <h4>9 Google Cloud skill badges</h4>
+        <p>BigQuery, BigQuery ML, Dataplex, Spanner, Cloud Run, event-driven messaging, ADK and Antigravity.</p>
+        <a href="https://www.credly.com/users/shivansh-satpute" target="_blank" rel="noopener">All badges ↗</a>
+      </div>
+    </div>
+    <div class="extra">
+      <div class="reveal">
+        <strong>Event Coordinator, AAVARTAN 2023 &amp; 2024</strong>
+        <p>Led 20+ volunteers and grew participation by 40%. Ran the flagship event, Survival, with 250+ participants.</p>
+      </div>
+      <div class="reveal">
+        <strong>Core Member, The Technocracy (2022 to 2025)</strong>
+        <p>Organised technical workshops and handled sponsorship and outreach.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <div class="sec-head reveal"><span class="n">05</span><h2>Education</h2></div>
+    <div class="edu reveal">
+      <div class="edu-row">
+        <div><strong>National Institute of Technology Raipur</strong><p>B.Tech in Electrical Engineering · CGPA 7.93/10</p></div>
+        <div class="yr">2022 to 2026</div>
+      </div>
+      <div class="edu-row">
+        <div><strong>Adarsh Vidyalaya, Mowa</strong><p>CBSE Class XII: 80.8% · Class X: 92.6%</p></div>
+        <div class="yr">2019, 2021</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <h2>Let's talk.</h2>
+    <p>Open to data engineering conversations, GCP work and anything that needs a pipeline you can trust.</p>
+    <div class="contact-links">
+      <a class="btn primary" href="mailto:shvnshsatpute@gmail.com">shvnshsatpute@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/shivansh-satpute-8275212a9/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Shivnobi" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.credly.com/users/shivansh-satpute" target="_blank" rel="noopener">Credly</a>
+      <a class="btn" href="/Shivansh_Satpute_Resume.pdf" download>Resume</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© <span id="y"></span> Shivansh Satpute</div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
